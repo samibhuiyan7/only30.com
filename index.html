@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>30.com</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+ integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+      --accent:#2563eb; /* blue-600 */
+      --muted:#6b7280;
+      --bg:#0f172a; /* slate-900 */
+      --card:#0b1220;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#071029 0%, #081225 100%);color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:0 1rem 3rem;
+    }
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;position:sticky;top:0;background:linear-gradient(180deg, rgba(6,10,20,0.6), rgba(6,10,20,0.25));backdrop-filter:blur(6px);z-index:30
+    }
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .brand h1{font-size:1rem;margin:0}
+    .controls{display:flex;align-items:center;gap:.5rem}
+    .cart-toggle{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:.45rem .6rem;border-radius:8px;color:var(--accent);cursor:pointer}
+
+    main{display:grid;grid-template-columns:1fr 360px;gap:1rem;margin-top:1rem}
+
+    /* product grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .card{background:var(--card);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:.75rem;border:1px solid rgba(255,255,255,0.03)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px;background:linear-gradient(180deg,#0b1220,#071029)}
+    .card .title{font-weight:600;font-size:0.95rem}
+    .card .price{color:var(--accent);font-weight:700}
+    .card .meta{display:flex;align-items:center;justify-content:space-between}
+    .btn{background:var(--accent);color:white;padding:.5rem .7rem;border-radius:8px;border:0;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit}
+
+    /* cart sidebar */
+    .cart{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.04);height:calc(100vh - 120px);overflow:auto;position:sticky;top:72px
+    }
+    .cart h2{margin:0 0 .5rem 0}
+    .cart-list{display:flex;flex-direction:column;gap:.6rem}
+    .cart-item{display:flex;gap:.6rem;align-items:center;padding:.4rem;border-radius:8px;background:var(--glass)}
+    .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+    .cart-item .meta{flex:1}
+    .qty-controls{display:flex;align-items:center;gap:.25rem}
+    .qty-controls button{width:32px;height:32px;border-radius:6px;border:0;background:transparent;color:var(--accent);cursor:pointer}
+    .total{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px dashed rgba(255,255,255,0.04);margin-top:1rem}
+
+    /* empty cart text */
+    .empty{color:var(--muted);padding:1rem;text-align:center}
+
+    /* mobile adjustments: cart becomes bottom drawer */
+    @media (max-width:900px){
+      main{grid-template-columns:1fr;}
+      .cart{position:fixed;right:0;left:0;bottom:0;top:auto;height:auto;max-height:60vh;border-radius:12px 12px 0 0;padding:0.6rem 0.75rem;transform:translateY(110%);transition:transform .25s ease-in-out;z-index:40}
+      .cart.open{transform:translateY(0%)}
+      .cart .body{padding:.75rem}
+      header{padding-bottom:.6rem}
+      .cart-toggle{display:inline-flex}
+    }
+
+    /* small niceties */
+    .badge{background:rgba(255,255,255,0.06);padding:.2rem .45rem;border-radius:999px;font-weight:600}
+    footer{opacity:.6;font-size:.85rem;margin-top:1rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo"><i class="fa-solid fa-cart-shopping"></i></div>
+      <div>
+        <h1>Only 30</h1>
+        <div style="font-size:0.8rem;color:var(--muted)">only30.com</div>
+      </div>
+    </div>
+    <div class="controls">
+      <div id="cart-count" class="badge">0</div>
+      <button id="cartToggle" class="cart-toggle" aria-expanded="false"><i class="fa-solid fa-cart-shopping"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section style="min-height:60vh">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+        <h2 style="margin:0">Products</h2>
+        <div style="color:var(--muted);font-size:.9rem" id="products-info">Loading...</div>
+      </div>
+
+      <div id="grid" class="grid"></div>
+
+      <div id="loading" style="padding:1rem;color:var(--muted)">Fetching products…</div>
+    </section>
+
+    <aside id="cart" class="cart" aria-label="Shopping cart">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 0.25rem">
+        <h2>Cart</h2>
+        <button id="closeCart" class="btn ghost">Close</button>
+      </div>
+      <div class="body" style="padding:.5rem 0" id="cartBody">
+        <div id="cartList" class="cart-list"></div>
+        <div id="empty" class="empty">Your cart is empty</div>
+      </div>
+      <div class="total" id="cartTotalWrap" style="display:none">
+        <div><strong>Total</strong></div>
+        <div style="font-size:1.05rem" id="cartTotal">$0.00</div>
+      </div>
+      <div style="padding-top:.75rem;display:flex;gap:.5rem">
+        <button id="clearCart" class="btn ghost" style="flex:1">Clear Cart</button>
+        <button id="checkout" class="btn" style="flex:1">Checkout</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+  
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* mobile adjustments: cart becomes bottom drawer */
+
+@media (max-width:900px){
+  main{grid-template-columns:1fr;}
+  .cart{
+    position:fixed;
+    right:0;
+    left:0;
+    bottom:0;
+    top:auto;
+    height:auto;
+    max-height:60vh;
+    border-radius:12px 12px 0 0;
+    padding:0.6rem 0.75rem;
+    transform:translateY(110%);
+    transition:transform .25s ease-in-out;
+    z-index:40;
+
+
+    background: linear-gradient(180deg, #1e293b, #0f172a);
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .cart.open{transform:translateY(0%)}
+  .cart .body{padding:.75rem}
+  header{padding-bottom:.6rem}
+  .cart-toggle{display:inline-flex}
+}
